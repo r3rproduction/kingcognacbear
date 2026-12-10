@@ -4,8 +4,10 @@
   'use strict';
 
   var STORAGE_KEY = 'kcb-lang';
+  var currentLang = 'fr';
 
   function applyLang(lang) {
+    currentLang = lang;
     var html = document.documentElement;
     html.setAttribute('lang', lang === 'en' ? 'en' : 'fr');
     var nodes = document.querySelectorAll('[data-fr][data-en]');
@@ -34,6 +36,16 @@
     }
   }
 
+  /* Paiement PayPal non branché : le bouton Télécharger affiche la note,
+     aucun fichier MP3 n'est distribué (modèle famestyle). */
+  function showPaymentNote() {
+    var msg = document.getElementById('payment-msg');
+    if (!msg) return;
+    msg.textContent = currentLang === 'fr'
+      ? 'Paiement bientôt disponible \u2014 le paiement PayPal n\u2019est pas encore branch\u00e9.'
+      : 'Payment coming soon \u2014 PayPal payment is not connected yet.';
+  }
+
   function storedLang() {
     try {
       var saved = window.localStorage.getItem(STORAGE_KEY);
@@ -52,6 +64,10 @@
       buttons[i].addEventListener('click', function () {
         applyLang(this.getAttribute('data-set-lang'));
       });
+    }
+    var btns = document.querySelectorAll('.dl-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', showPaymentNote);
     }
     applyLang(storedLang());
   }
