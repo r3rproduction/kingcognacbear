@@ -1,0 +1,37 @@
+{
+ "genere_le": "2026-12-11",
+ "total": 2,
+ "jouables": 2,
+ "non_jouables": 0,
+ "note": "2 singles, 2 MP3 vérifiés HEAD 200 le 2026-12-11. URL Worker du même fichier que les liens R2 déjà en ligne (tailles identiques) — le lecteur 45 tours ne lit que les URL Worker. Pochette : photo de l'artiste déjà en ligne (aucune pochette de single en ligne).",
+ "titres": [
+  {
+   "titre": "King Cognac",
+   "album": "King Cognac (single)",
+   "annee": "2026",
+   "date_album": "2026-07-31",
+   "pochette": "assets/king-cognac-bear-photo.jpg",
+   "mid": "r3r/king-cognac-bear/king-cognac",
+   "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/king-cognac-bear/king-cognac.mp3",
+   "jouable": true,
+   "ecoute_url": "https://www.youtube.com/watch?v=CwpVVIlQkj4",
+   "ecoute_label": "YouTube",
+   "duree": "2:02",
+   "audit": "vérifié 2026-12-11 (HEAD 200 audio/mpeg, 2 940 576 o — même fichier que le lien R2 déjà en ligne)"
+  },
+  {
+   "titre": "C'qui se passe dehors",
+   "album": "C'qui se passe dehors (single)",
+   "annee": "2026",
+   "date_album": "2026-06-12",
+   "pochette": "assets/king-cognac-bear-photo.jpg",
+   "mid": "r3r/king-cognac-bear/c-qui-se-passe-dehors",
+   "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/king-cognac-bear/c-qui-se-passe-dehors.mp3",
+   "jouable": true,
+   "ecoute_url": "https://www.youtube.com/watch?v=mOWoi1rg6GQ",
+   "ecoute_label": "YouTube",
+   "duree": "2:35",
+   "audit": "vérifié 2026-12-11 (HEAD 200 audio/mpeg, 3 741 802 o — même fichier que le lien R2 déjà en ligne)"
+  }
+ ]
+}
