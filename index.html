@@ -27,6 +27,60 @@
 a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,'Times New Roman',Times,serif !important;color:#fff !important;background:#000 !important;padding:2px 12px;border-radius:999px;}
 </style>
 <link rel="stylesheet" href="assets/bunker-protocol.css">
+<!-- RELOOK-ARTISTES-B:DEBUT (bloc CSS additif, retirer = live octet pour octet) -->
+<style id="relook-artistes-b">
+/* Relook premium inspiré du design final des 7 applications (modèle OMEGA AI) :
+   fond sombre riche, cartes arrondies à bordures lumineuses, boutons dégradés.
+   Additif seulement : aucun contenu, lien, compteur ni fonction modifié. */
+:root{--rl-accent:#ff2e2e;--rl-accent2:#c00000;--rl-deep:#7a0000;--rl-bg:#160101;--rl-card:rgba(20,2,2,.88);--rl-line:rgba(255,46,46,.55);--rl-glow:rgba(255,46,46,.35);--rl-ink:#fff5f5}
+html{scroll-padding-top:92px}
+body{background:radial-gradient(1100px 520px at 50% -80px,var(--rl-glow),transparent 62%),linear-gradient(180deg,#2b0000,#160101 380px,#050505);overflow-x:clip}
+[hidden]{display:none!important}
+img,video,iframe{max-width:100%}
+iframe,video{border-radius:16px;border:1px solid var(--rl-line)}
+audio{width:100%;max-width:560px;border-radius:999px;box-shadow:0 0 0 1px var(--rl-line),0 10px 26px rgba(0,0,0,.4)}
+h1,h2{letter-spacing:.03em;text-shadow:0 2px 22px var(--rl-glow)}
+section,.sec{border-radius:22px}
+main section,main .sec{box-shadow:0 22px 50px rgba(0,0,0,.42)}
+.hero{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.28)),var(--rl-card);border:1px solid var(--rl-line);border-radius:24px;box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 34px var(--rl-glow)}
+.cover,.album .cover,img.cover{border-radius:16px;border:1px solid var(--rl-line);box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 22px var(--rl-glow)}
+.listen,.track-listen,a.listen{display:inline-flex;align-items:center;min-height:38px;padding:7px 16px;border-radius:999px;border:1px solid var(--rl-line);background:linear-gradient(135deg,var(--rl-accent),var(--rl-accent2) 58%,var(--rl-deep));color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.4),0 0 16px var(--rl-glow)}
+.dl-btn,.mini-dl,.btn,.album-dl{min-height:38px;padding:7px 16px;border-radius:999px;border:1px solid var(--rl-line);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(0,0,0,.3)),var(--rl-deep);color:#fff!important;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.38)}
+.listen:hover,.dl-btn:hover,.mini-dl:hover,.btn:hover{filter:brightness(1.14);text-decoration:none}
+.share-btn{border-radius:999px;border:1px solid var(--rl-line)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rl-accent);outline-offset:3px;border-radius:8px}
+li,p{overflow-wrap:break-word}
+table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}
+td,th{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+.bunker-badge{border-top:1px solid var(--rl-line);box-shadow:0 -14px 40px rgba(0,0,0,.45),0 0 26px var(--rl-glow)}
+::selection{background:var(--rl-accent2);color:#fff}
+
+body.kingcognac{background:radial-gradient(1100px 520px at 50% -80px,rgba(255,46,46,.38),transparent 62%),linear-gradient(180deg,#3d0000,#160101 340px,#0d0000)}
+.lang{position:sticky;top:0;z-index:70;background:rgba(22,1,1,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rl-line);padding:12px 0}
+.lang button{border-color:var(--rl-line);background:rgba(0,0,0,.35)}
+.lang button.active{background:linear-gradient(135deg,#ff2e2e,#8f0000);border-color:#ff8080}
+header{background:radial-gradient(800px 420px at 50% 0,rgba(255,46,46,.42),transparent 65%),linear-gradient(160deg,#8f0000,#2b0000 62%,#120000);border-bottom:1px solid var(--rl-line)}
+.photo{border:2px solid rgba(255,128,128,.85);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 6px rgba(255,46,46,.12),0 0 42px var(--rl-glow)}
+nav.sommaire{position:sticky;top:52px;z-index:65;background:rgba(18,0,0,.9);backdrop-filter:blur(10px);border:1px solid var(--rl-line);border-radius:999px;max-width:1080px;margin:8px auto 28px;padding:12px 16px}
+nav.sommaire a{white-space:normal}
+section.fond-noir{background:linear-gradient(165deg,rgba(38,4,4,.96),rgba(10,10,12,.97));border:1px solid var(--rl-line)}
+section.fond-blanc{background:linear-gradient(165deg,#ffffff,#f3e9e9);border:1px solid rgba(192,0,0,.45);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
+
+@media (max-width:640px){
+ html{scroll-padding-top:76px}
+ section,.sec,.album,.card,.album-card{border-radius:18px}
+ main section,main .sec{padding-left:18px;padding-right:18px}
+ .hero{border-radius:20px;padding-left:18px;padding-right:18px}
+ nav.sommaire{border-radius:20px;margin-left:10px;margin-right:10px}
+ nav.sommaire a{margin:0 7px}
+ .listen,.dl-btn,.mini-dl,.btn{min-height:44px}
+ audio{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- RELOOK-ARTISTES-B:FIN -->
 </head>
 <body class="kingcognac">
 <a class="skip-link" href="#biographie" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
