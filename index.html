@@ -21,6 +21,8 @@
 <meta name="twitter:image" content="https://r3rproduction.github.io/kingcognacbear/assets/og-partage-bilingue.jpg">
 <link rel="stylesheet" href="assets/css/fame.css">
 <script src="assets/js/fame.js" defer></script>
+<script src="assets/player-engine.js" defer></script>
+<script src="assets/fame-45tours-cover.js" defer></script>
 <script src="assets/fame-ecoutes-local.js" defer data-site="king-cognac-bear" data-base="15"></script>
 <style>
 /* Lettrage signature OMEGA AI — approuvé par Steve 2026-12-06 : serif blanc sur fond noir */
@@ -81,6 +83,221 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <!-- RELOOK-ARTISTES-B:FIN -->
+<style>
+/* Lecteur 45 tours — même design que les autres portails artistes (El-Padré/Chikas), palette du site. */
+#lecteur .card{background:#111111;border:1px solid #2b2b2b;border-radius:12px;}
+/* ---- Lecteur 45 tours (extrait du portail Chikas, modèle commun) ---- */
+
+/* ---- Lecteur 45 tours : tout est scopé sous #lecteur ------------------ */
+#lecteur .lecteur-carte{padding:28px}
+
+#lecteur .lecteur-compte-ligne{text-align:center;margin:0 0 8px}
+
+#lecteur-compte{color:#ff2e2e;font-weight:bold}
+
+#lecteur .lecteur-intro{text-align:center;color:#ccc;margin:0 0 28px}
+
+
+/* ---- Haut du lecteur : platine + panneau ------------------------------ */
+#lecteur .lecteur-haut{display:flex;flex-direction:column;align-items:center;gap:28px}
+
+#lecteur .lecteur-panneau{width:100%;max-width:460px}
+
+
+/* ---- Platine + vinyle -------------------------------------------------- */
+#lecteur .lecteur-platine{position:relative;flex:0 0 auto;line-height:0}
+
+#lecteur .vinyle{
+  --vinyle-taille:320px;
+  width:var(--vinyle-taille);height:var(--vinyle-taille);
+  margin:0 auto;border-radius:50%;position:relative;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #050505 0 2px, #1c1c1c 2px 3px, #050505 3px 5px);
+  border:1px solid #333;
+  box-shadow:0 0 44px rgba(194,24,91,.28), 0 10px 30px rgba(0,0,0,.8), inset 0 0 0 6px #000;
+}
+
+/* Reflet léger sur le vinyle (ne tourne pas avec le disque : il est fixe) */
+#lecteur .lecteur-platine::after{
+  content:"";position:absolute;inset:0;margin:0 auto;
+  width:var(--vinyle-taille);height:var(--vinyle-taille);border-radius:50%;
+  background:conic-gradient(from 210deg, transparent 0deg, rgba(255,255,255,.10) 40deg, transparent 90deg, transparent 180deg, rgba(255,255,255,.05) 230deg, transparent 280deg);
+  pointer-events:none;
+}
+
+/* Rotation : UNIQUEMENT quand .playing est présent (ajouté par le JS). */
+@keyframes lecteur-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+#lecteur .vinyle.playing{animation:lecteur-spin 3s linear infinite}
+
+/* Étiquette centrale rose foncé */
+#lecteur .vinyle-etiquette{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:34%;height:34%;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%, #c00000, #c00000 70%, #c00000);
+  border:2px solid rgba(255,255,255,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#fff;line-height:1.25;padding:4px;
+}
+
+#lecteur .vinyle-etiquette .vinyle-nom{font-weight:bold;letter-spacing:.12em;font-size:clamp(.7rem,2.6vw,1rem);text-transform:uppercase}
+
+#lecteur .vinyle-etiquette .vinyle-format{font-size:clamp(.6rem,2vw,.8rem);letter-spacing:.3em;text-transform:uppercase}
+
+#lecteur .vinyle-etiquette .vinyle-label{font-size:clamp(.5rem,1.8vw,.68rem);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+
+/* Trou central + axe (spindle) : par-dessus l'étiquette */
+#lecteur .vinyle-axe{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:#fff;border:2px solid #111;
+  box-shadow:0 0 0 2px rgba(255,255,255,.35);
+}
+
+/* Bras de lecture décoratif (CSS seul, ne touche pas au contrat JS) */
+#lecteur .vinyle-bras{position:absolute;top:-14px;right:-6px;width:120px;height:120px;pointer-events:none}
+
+#lecteur .vinyle-bras-pivot{
+  position:absolute;top:0;right:0;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #444, #111 70%);
+  border:2px solid #c00000;
+}
+
+#lecteur .vinyle-bras::before{
+  content:"";position:absolute;top:14px;right:14px;width:8px;height:96px;
+  background:linear-gradient(#ddd,#888);border-radius:4px;
+  transform:rotate(-32deg);transform-origin:top center;
+}
+
+#lecteur .vinyle.playing ~ .vinyle-bras::before{transform:rotate(-18deg)}
+
+
+/* ---- Titre en cours ----------------------------------------------------- */
+#lecteur .lecteur-en-cours{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+
+#lecteur-pochette{
+  width:76px;height:76px;flex:0 0 76px;object-fit:cover;
+  border-radius:10px;border:1px solid #333;display:block;background:#111;
+}
+
+#lecteur-titre{font-weight:bold;font-size:1.15rem;line-height:1.3}
+
+#lecteur-album{color:#ccc;font-size:.95rem;margin-top:2px}
+
+
+/* ---- Contrôles ---------------------------------------------------------- */
+#lecteur .lecteur-controles{display:flex;gap:16px;align-items:center;justify-content:center;margin-bottom:8px}
+
+#lecteur .lecteur-controles button{
+  background:#111;border:1px solid #c00000;border-radius:50%;color:#fff;
+  cursor:pointer;font-family:inherit;font-weight:bold;
+  width:56px;height:56px;font-size:1.25rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+
+#lecteur .lecteur-controles button:hover{background:#c00000}
+
+#lecteur .lecteur-controles button:focus-visible{outline:2px solid #c00000;outline-offset:3px}
+
+#lecteur-play{
+  width:76px !important;height:76px !important;font-size:1.8rem !important;
+  background:#c00000 !important;border-color:#c00000 !important;
+  box-shadow:0 0 26px rgba(194,24,91,.5);
+}
+
+#lecteur-play:hover{background:#ff2e2e !important}
+
+#lecteur-etat{text-align:center;color:#ccc;font-size:.9rem;margin:0 0 16px}
+
+#lecteur-mode{text-align:center;color:#ccc;font-size:.9rem;margin:-8px 0 16px}
+
+
+/* ---- Progression + temps ------------------------------------------------ */
+#lecteur-progress{
+  height:12px;background:#222;border:1px solid #333;border-radius:999px;
+  cursor:pointer;overflow:hidden;margin-bottom:8px;
+}
+
+#lecteur-progress-barre{height:100%;width:0%;background:#ff2e2e;border-radius:999px}
+
+#lecteur .lecteur-temps-ligne{text-align:right;color:#ccc;font-size:.9rem;margin-bottom:16px}
+
+#lecteur-temps{font-variant-numeric:tabular-nums}
+
+
+/* ---- Volume -------------------------------------------------------------- */
+#lecteur .lecteur-volume-ligne{display:flex;gap:12px;align-items:center;justify-content:center}
+
+#lecteur .lecteur-volume-ligne label{font-weight:bold;white-space:nowrap}
+
+#lecteur-volume{width:180px;max-width:60%;accent-color:#c00000;cursor:pointer}
+
+#lecteur-audio{display:none}
+
+
+/* ---- Liste des titres ---------------------------------------------------- */
+#lecteur .lecteur-liste-titre{
+  color:#ff2e2e;font-size:1.4rem;border-bottom:2px solid #c00000;
+  padding-bottom:12px;margin:36px 0 20px;
+}
+
+#lecteur .lecteur-liste-vide{color:#ccc;text-align:center}
+
+#lecteur .lecteur-groupe{display:flex;gap:12px;align-items:center;margin:22px 0 10px}
+
+#lecteur .lecteur-groupe-pochette{
+  width:56px;height:56px;flex:0 0 56px;object-fit:cover;
+  border-radius:6px;border:1px solid #333;display:block;background:#111;
+}
+
+#lecteur .lecteur-groupe-titre{margin:0;font-size:1.15rem}
+
+#lecteur .lecteur-piste{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  background:#111;border:1px solid #333;border-left:3px solid #c00000;
+  border-radius:10px;padding:10px 12px;margin:0 0 10px;
+}
+
+#lecteur .lecteur-piste .lecteur-piste-titre{font-weight:bold;flex:1;min-width:0}
+
+#lecteur .lecteur-piste .lecteur-piste-meta{color:#ccc;font-size:.88rem}
+
+#lecteur .lecteur-piste.jouable{cursor:pointer}
+
+#lecteur .lecteur-piste.jouable:hover{background:#1A000D;border-color:#c00000}
+
+#lecteur .lecteur-piste.jouable.en-cours{background:#1A000D;border-color:#c00000}
+
+#lecteur .lecteur-piste.jouable.en-cours .lecteur-piste-titre{color:#ff2e2e}
+
+#lecteur .lecteur-piste.jouable .lecteur-piste-icone{color:#ff2e2e;font-weight:bold}
+
+#lecteur .lecteur-piste.non-jouable{opacity:.85}
+
+#lecteur .lecteur-piste .track-links{font-size:.85em;white-space:nowrap}
+
+#lecteur .lecteur-piste .track-soon{color:#888;font-size:.85em}
+
+#lecteur .lecteur-piste{min-height:48px;padding:12px 20px}
+
+#lecteur-progress{padding:18px 0}
+
+#lecteur-volume{height:48px}
+
+/* Boutons lecteur video / instrumentaux : memes minimums. */
+
+/* Corrections bêta 2026-12-11 — boîte promo (même mécanisme que Chikas) + messages par titre. Palette du site (--rl-*), design inchangé. */
+.promo-box{border:1px solid var(--rl-line);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.promo-box p{margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.promo-box label{font-weight:bold}
+.promo-box input{flex:1;min-width:200px;min-height:48px;padding:12px 16px;border-radius:999px;font:inherit}
+.promo-box button{min-height:48px;padding:12px 20px;border-radius:999px;font:inherit;font-weight:bold;cursor:pointer;background:var(--rl-accent);color:#000;border:1px solid var(--rl-accent)}
+#promo-msg{font-weight:bold}
+.dl-msg{display:block;margin-top:6px;font-weight:bold}
+.listen-mp3-btn{cursor:pointer}
+.lecteur-piste.jouable:focus-visible{outline:2px solid var(--rl-accent);outline-offset:2px}
+.track-cover{width:48px;height:48px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px}
+</style>
 </head>
 <body class="kingcognac">
 <a class="skip-link" href="#biographie" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
@@ -100,6 +317,7 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
     <a href="#biographie" data-fr="Biographie" data-en="Biography">Biographie</a> ·
     <a href="#sorties" data-fr="Sorties" data-en="Releases">Sorties</a> ·
     <a href="#discographie" data-fr="Discographie" data-en="Discography">Discographie</a> ·
+    <a href="#lecteur" data-fr="Lecteur" data-en="Player">Lecteur</a> ·
     <a href="#chiffres" data-fr="En chiffres" data-en="In numbers">En chiffres</a> ·
     <a href="#videos" data-fr="Vidéos" data-en="Videos">Vidéos</a> ·
     <a href="#telechargement" data-fr="Téléchargement" data-en="Download">Téléchargement</a> ·
@@ -126,12 +344,12 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
     <div class="carte-single">
       <h3>King Cognac</h3>
       <p data-fr="Single (2:02), sorti le 31 juillet 2026." data-en="Single (2:02), released July 31, 2026.">Single (2:02), sorti le 31 juillet 2026.</p>
-      <p><a class="listen" href="https://www.youtube.com/watch?v=CwpVVIlQkj4" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <a class="listen" href="https://open.spotify.com/track/2bhk5LP8y7UBShVYPjiNDr" target="_blank" rel="noopener" data-fr="Écouter — Spotify" data-en="Listen — Spotify">Écouter — Spotify</a> <button type="button" class="dl-btn" data-mp3="https://pub-e39cb485221a4512b8648e2c376f09cd.r2.dev/r3r/king-cognac-bear/king-cognac.mp3" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></p>
+      <p><a class="listen" href="https://www.youtube.com/watch?v=CwpVVIlQkj4" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <a class="listen" href="https://open.spotify.com/track/2bhk5LP8y7UBShVYPjiNDr" target="_blank" rel="noopener" data-fr="Écouter — Spotify" data-en="Listen — Spotify">Écouter — Spotify</a> <button type="button" class="listen-mp3-btn" data-playlist-index="0" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-item="King Cognac" data-mp3="https://pub-e39cb485221a4512b8648e2c376f09cd.r2.dev/r3r/king-cognac-bear/king-cognac.mp3" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></p>
     </div>
     <div class="carte-single">
       <h3>C'qui se passe dehors</h3>
       <p data-fr="Single (2:35), sorti le 12 juin 2026." data-en="Single (2:35), released June 12, 2026.">Single (2:35), sorti le 12 juin 2026.</p>
-      <p><a class="listen" href="https://www.youtube.com/watch?v=mOWoi1rg6GQ" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <a class="listen" href="https://open.spotify.com/track/6C8dNn4ohS0r2RZTShPiVA" target="_blank" rel="noopener" data-fr="Écouter — Spotify" data-en="Listen — Spotify">Écouter — Spotify</a> <button type="button" class="dl-btn" data-mp3="https://pub-e39cb485221a4512b8648e2c376f09cd.r2.dev/r3r/king-cognac-bear/c-qui-se-passe-dehors.mp3" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></p>
+      <p><a class="listen" href="https://www.youtube.com/watch?v=mOWoi1rg6GQ" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <a class="listen" href="https://open.spotify.com/track/6C8dNn4ohS0r2RZTShPiVA" target="_blank" rel="noopener" data-fr="Écouter — Spotify" data-en="Listen — Spotify">Écouter — Spotify</a> <button type="button" class="listen-mp3-btn" data-playlist-index="1" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-item="C&#x27;qui se passe dehors" data-mp3="https://pub-e39cb485221a4512b8648e2c376f09cd.r2.dev/r3r/king-cognac-bear/c-qui-se-passe-dehors.mp3" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></p>
     </div>
   </section>
 
@@ -151,7 +369,60 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
   </section>
 
 
-  <section id="chiffres" class="fond-noir">
+  <section id="lecteur" class="page-section">
+<h2 class="sec" data-fr="Lecteur — 45 tours" data-en="Player — 45 RPM">Lecteur — 45 tours</h2>
+<div class="card lecteur-carte">
+<p class="lecteur-compte-ligne"><span id="lecteur-compte">2 titres jouables sur 2 au total.</span></p>
+<p class="lecteur-intro" data-fr="Les 2 singles de King Cognac Bear en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide." data-en="King Cognac Bear&#x27;s 2 singles in free on-page listening, track by track, in automatic shuffle play — each track once per cycle. MP3 download stays paid (CA$0.50), except with a valid promo code.">Les 2 singles de King Cognac Bear en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide.</p>
+<div class="lecteur-haut">
+  <div class="lecteur-platine">
+    <div id="lecteur-vinyle" class="vinyle" role="img" aria-label="Disque vinyle 45 tours — King Cognac Bear">
+      <div class="vinyle-etiquette">
+        <span class="vinyle-nom">King Cognac Bear</span>
+        <span class="vinyle-format">45 Tours</span>
+        <span class="vinyle-label">R3R Production</span>
+      </div>
+      <div class="vinyle-axe" aria-hidden="true"></div>
+    </div>
+    <div class="vinyle-bras" aria-hidden="true"><span class="vinyle-bras-pivot"></span></div>
+  </div>
+  <div class="lecteur-panneau">
+    <div class="lecteur-en-cours">
+      <img loading="lazy" id="lecteur-pochette" src="assets/king-cognac-bear-photo.jpg" alt="Photo de King Cognac Bear" width="76" height="76">
+      <div>
+        <div id="lecteur-titre" data-fr="Choisis un titre ci-dessous" data-en="Choose a track below">Choisis un titre ci-dessous</div>
+        <div id="lecteur-album">—</div>
+      </div>
+    </div>
+    <audio id="lecteur-audio" preload="metadata"></audio>
+    <div class="lecteur-controles">
+      <button id="lecteur-prev" type="button" aria-label="Titre précédent / Previous track"><span aria-hidden="true">◀◀</span></button>
+      <button id="lecteur-play" type="button" aria-label="Lecture / Pause — Play / Pause"><span class="lecteur-icone-lecture" aria-hidden="true">▶</span></button>
+      <button id="lecteur-next" type="button" aria-label="Titre suivant / Next track"><span aria-hidden="true">▶▶</span></button>
+    </div>
+    <p id="lecteur-etat" data-fr="En pause" data-en="Paused">En pause</p>
+    <p id="lecteur-mode" data-fr="Lecture aléatoire automatique" data-en="Automatic shuffle play">Lecture aléatoire automatique</p>
+    <div id="lecteur-progress" role="progressbar" aria-label="Progression / Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div id="lecteur-progress-barre"></div>
+    </div>
+    <div class="lecteur-temps-ligne"><span id="lecteur-temps">0:00 / 0:00</span></div>
+    <div class="lecteur-volume-ligne">
+      <label for="lecteur-volume"><span data-fr="Volume" data-en="Volume">Volume</span></label>
+      <input id="lecteur-volume" type="range" min="0" max="1" step="0.01" value="0.8">
+    </div>
+  </div>
+</div>
+<h3 class="lecteur-liste-titre" data-fr="Tous les titres" data-en="All tracks">Tous les titres</h3>
+<div id="lecteur-liste">
+<div class="lecteur-groupe"><img class="lecteur-groupe-pochette" src="assets/king-cognac-bear-photo.jpg" alt="King Cognac (single)" width="56" height="56" loading="lazy"><h4 class="lecteur-groupe-titre">King Cognac (single)</h4></div>
+<div class="lecteur-piste jouable" data-index="0" data-mid="r3r/king-cognac-bear/king-cognac" tabindex="0" role="button" aria-label="Écouter — King Cognac"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">King Cognac</span><span class="lecteur-piste-meta">King Cognac (single) • 2:02</span></div>
+<div class="lecteur-groupe"><img class="lecteur-groupe-pochette" src="assets/king-cognac-bear-photo.jpg" alt="C&#x27;qui se passe dehors (single)" width="56" height="56" loading="lazy"><h4 class="lecteur-groupe-titre">C&#x27;qui se passe dehors (single)</h4></div>
+<div class="lecteur-piste jouable" data-index="1" data-mid="r3r/king-cognac-bear/c-qui-se-passe-dehors" tabindex="0" role="button" aria-label="Écouter — C&#x27;qui se passe dehors"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">C&#x27;qui se passe dehors</span><span class="lecteur-piste-meta">C&#x27;qui se passe dehors (single) • 2:35</span></div>
+</div>
+</div>
+</section>
+
+<section id="chiffres" class="fond-noir">
     <h2 data-fr="En chiffres" data-en="In numbers">En chiffres</h2>
 <div class="omega-analyse-minuit" style="border:1px solid #e33;border-radius:12px;padding:14px 16px;margin:0 0 16px;background:rgba(230,0,0,.05)">
 <h3 style="margin:0 0 8px" data-fr="Analyse OMEGA AI — minuit, 8 déc. 2026" data-en="OMEGA AI analysis — midnight, Dec. 8, 2026">Analyse OMEGA AI — minuit, 8 déc. 2026</h3>
@@ -171,7 +442,7 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
       <tr><td data-fr="Écoutes en ligne — tous sites" data-en="Online plays — all sites">Écoutes en ligne — tous sites</td><td><span data-ecoutes-en-ligne data-ecoutes-base="0">0</span></td></tr>
       <tr><td data-fr="Grand total d’écoutes" data-en="Grand total of plays">Grand total d’écoutes</td><td><strong><span data-ecoutes-grand-total data-ecoutes-base="0">0</span></strong></td></tr>
     </table>
-    <p class="note" data-fr="Chiffres vérifiés le 8 décembre 2026. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Écoutes en ligne (tous sites) : 0 mesuré — aucune écoute Spotify ni distributeur mesurée. Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes et sont affichées à part, dans le tableau ci-dessus. Grand total = écoutes en ligne + écoutes du portail. Aucun lecteur MP3 sur ce portail pour l’instant : le compteur du portail reste à 0 tant qu’aucun titre n’y est lu." data-en="Figures verified December 8, 2026. Portal plays: counted locally (1 play per MP3 play), updated at midnight sharp — this browser only, until the server total exists. Online plays (all sites): 0 measured — no Spotify or distributor plays measured. The 15 YouTube views (Topic channel, 2 videos) are not plays and are shown separately, in the table above. Grand total = online plays + portal plays. No MP3 player on this portal yet: the portal counter stays at 0 until a track is played here.">Chiffres vérifiés le 8 décembre 2026. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Écoutes en ligne (tous sites) : 0 mesuré — aucune écoute Spotify ni distributeur mesurée. Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes et sont affichées à part, dans le tableau ci-dessus. Grand total = écoutes en ligne + écoutes du portail. Aucun lecteur MP3 sur ce portail pour l’instant : le compteur du portail reste à 0 tant qu’aucun titre n’y est lu.</p>
+    <p class="note" data-fr="Chiffres vérifiés le 8 décembre 2026. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Écoutes en ligne (tous sites) : 0 mesuré — aucune écoute Spotify ni distributeur mesurée. Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes et sont affichées à part, dans le tableau ci-dessus. Grand total = écoutes en ligne + écoutes du portail. Lecteur MP3 sur ce portail : les 2 singles sont jouables ; le compteur du portail compte les lectures réelles du lecteur." data-en="Figures verified December 8, 2026. Portal plays: counted locally (1 play per MP3 play), updated at midnight sharp — this browser only, until the server total exists. Online plays (all sites): 0 measured — no Spotify or distributor plays measured. The 15 YouTube views (Topic channel, 2 videos) are not plays and are shown separately, in the table above. Grand total = online plays + portal plays. MP3 player on this portal: both singles are playable; the portal counter counts real plays in the player.">Chiffres vérifiés le 8 décembre 2026. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Écoutes en ligne (tous sites) : 0 mesuré — aucune écoute Spotify ni distributeur mesurée. Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes et sont affichées à part, dans le tableau ci-dessus. Grand total = écoutes en ligne + écoutes du portail. Lecteur MP3 sur ce portail : les 2 singles sont jouables ; le compteur du portail compte les lectures réelles du lecteur.</p>
   <style>#chiffres table{width:100%;border-collapse:collapse;margin:0 0 16px}#chiffres th,#chiffres td{border:1px solid rgba(255,255,255,.25);padding:8px 10px;text-align:left;vertical-align:top}#chiffres th{background:#111}#chiffres .modele-note{font-size:14px;opacity:.9}</style>
 <h3 class="sec" style="text-align:center" data-fr="Par plateforme" data-en="By platform">Par plateforme</h3>
 <p style="text-align:center"><span data-fr="Chaque source compte différemment : les totaux sont donnés par source, jamais mélangés. Les vues ne sont pas des écoutes." data-en="Each source counts differently: totals are given per source, never mixed. Views are not plays.">Chaque source compte différemment : les totaux sont donnés par source, jamais mélangés. Les vues ne sont pas des écoutes.</span></p>
@@ -183,7 +454,7 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
 <tr><td><strong><span data-fr="UGC — 30 derniers jours" data-en="UGC — last 30 days">UGC — 30 derniers jours</span></strong></td><td><strong>Non mesuré</strong></td><td><span data-fr="aucune donnée UGC affichée par le distributeur" data-en="no UGC data shown by the distributor">aucune donnée UGC affichée par le distributeur</span></td></tr>
 <tr><td><strong><span data-fr="Revenus (distributeur)" data-en="Revenue (distributor)">Revenus (distributeur)</span></strong></td><td><strong>0,15 €</strong></td><td><span data-fr="30 derniers jours — revenus du titre King Cognac, Free Music Distribution (1er déc. 2026)" data-en="last 30 days — revenue from the King Cognac track, Free Music Distribution (Dec. 1, 2026)">30 derniers jours — revenus du titre King Cognac, Free Music Distribution (1er déc. 2026)</span></td></tr>
 <tr><td><strong><span data-fr="Singles" data-en="Singles">Singles</span></strong></td><td><strong>2</strong></td><td><span data-fr="aucun album" data-en="no album">aucun album</span></td></tr>
-<tr><td><strong><span data-fr="Portail" data-en="Portal">Portail</span></strong></td><td><strong>0</strong></td><td><span data-fr="écoutes du portail (compteur local, 1 écoute par lecture MP3) — aucun lecteur MP3 sur ce portail pour l’instant" data-en="portal plays (local counter, 1 play per MP3 play) — no MP3 player on this portal yet">écoutes du portail (compteur local, 1 écoute par lecture MP3) — aucun lecteur MP3 sur ce portail pour l’instant</span></td></tr>
+<tr><td><strong><span data-fr="Portail" data-en="Portal">Portail</span></strong></td><td><strong>0</strong></td><td><span data-fr="écoutes du portail (compteur local, 1 écoute par lecture MP3 dans le lecteur — 2 titres jouables)" data-en="portal plays (local counter, 1 play per MP3 play in the player — 2 playable tracks)">écoutes du portail (compteur local, 1 écoute par lecture MP3 dans le lecteur — 2 titres jouables)</span></td></tr>
 <tr><td><strong><span data-fr="Grand total" data-en="Grand total">Grand total</span></strong></td><td><strong>0</strong></td><td><span data-fr="écoutes mesurées (analyse OMEGA AI, minuit 8 déc. 2026)" data-en="measured plays (OMEGA AI analysis, midnight Dec. 8, 2026)">écoutes mesurées (analyse OMEGA AI, minuit 8 déc. 2026)</span></td></tr>
 </table>
 <h3 class="sec" style="text-align:center" data-fr="Compteurs par artiste — totaux et 30 derniers jours" data-en="Counters per artist — all-time totals and last 30 days">Compteurs par artiste — totaux et 30 derniers jours</h3>
@@ -213,7 +484,7 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
 </table>
 <p style="text-align:center;font-size:.85rem;color:#ccc"><span data-fr="Écoutes 30 jours : 4 645 au total — dont 164 écoutes hors Top 25 non attribuables à un artiste. Revenus : 145,74 € bruts au total (oct. 2025 – juill. 2026), soit 102,04 € nets à 70 %. UGC (30 jours) : 6,31 M de vues, 5,72 K créations, 345,86 K J'aime — territoire nº 1 : Brésil (3,67 K créations, 64,08 %), devant les USA (969). Titres UGC : Under The Bridge (2,53 K créations / 1,58 M vues), Knocking on Heaven's Door (1,77 K / 1,47 M vues), Faith to Black (1,17 K / 1,73 M vues)." data-en="30-day plays: 4,645 total — including 164 plays outside the Top 25 that cannot be attributed to an artist. Revenue: €145.74 gross total (Oct. 2025 – Jul. 2026), i.e. €102.04 net at 70%. UGC (30 days): 6.31M views, 5.72K creations, 345.86K likes — #1 territory: Brazil (3.67K creations, 64.08%), ahead of the USA (969). UGC tracks: Under The Bridge (2.53K creations / 1.58M views), Knocking on Heaven's Door (1.77K / 1.47M views), Faith to Black (1.17K / 1.73M views).">Écoutes 30 jours : 4 645 au total — dont 164 écoutes hors Top 25 non attribuables à un artiste. Revenus : 145,74 € bruts au total (oct. 2025 – juill. 2026), soit 102,04 € nets à 70 %. UGC (30 jours) : 6,31 M de vues, 5,72 K créations, 345,86 K J'aime — territoire nº 1 : Brésil (3,67 K créations, 64,08 %), devant les USA (969). Titres UGC : Under The Bridge (2,53 K créations / 1,58 M vues), Knocking on Heaven's Door (1,77 K / 1,47 M vues), Faith to Black (1,17 K / 1,73 M vues).</span></p>
 <h3 class="sec" style="text-align:center" data-fr="Méthode" data-en="Method">Méthode</h3>
-<p class="modele-note"><span data-fr="Méthode : aucune écoute mesurée pour l’instant (Spotify, distributeur et portail non mesurés, analyse OMEGA AI, minuit 8 déc. 2026). Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes. L’auditeur mensuel Spotify (1, nov. 2026) n’est pas une écoute. Distributeur : Free Music Distribution, données à jour au 1er déc. 2026 — ~0 écoute sur 30 jours, revenus 0,15 € (titre King Cognac). Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Aucun lecteur MP3 sur ce portail pour l’instant." data-en="Method: no plays measured yet (Spotify, distributor and portal not measured, OMEGA AI analysis, midnight Dec. 8, 2026). The 15 YouTube views (Topic channel, 2 videos) are not plays. The monthly Spotify listener (1, Nov. 2026) is not a play. Distributor: Free Music Distribution, data current as of Dec. 1, 2026 — ~0 plays over 30 days, €0.15 revenue (King Cognac track). Portal plays: counted locally (1 play per MP3 play), updated at midnight sharp — this browser only, until the server total exists. No MP3 player on this portal yet.">Méthode : aucune écoute mesurée pour l’instant (Spotify, distributeur et portail non mesurés, analyse OMEGA AI, minuit 8 déc. 2026). Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes. L’auditeur mensuel Spotify (1, nov. 2026) n’est pas une écoute. Distributeur : Free Music Distribution, données à jour au 1er déc. 2026 — ~0 écoute sur 30 jours, revenus 0,15 € (titre King Cognac). Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Aucun lecteur MP3 sur ce portail pour l’instant.</span></p>
+<p class="modele-note"><span data-fr="Méthode : aucune écoute mesurée pour l’instant (Spotify, distributeur et portail non mesurés, analyse OMEGA AI, minuit 8 déc. 2026). Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes. L’auditeur mensuel Spotify (1, nov. 2026) n’est pas une écoute. Distributeur : Free Music Distribution, données à jour au 1er déc. 2026 — ~0 écoute sur 30 jours, revenus 0,15 € (titre King Cognac). Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Lecteur MP3 sur ce portail : les 2 singles sont jouables sur place." data-en="Method: no plays measured yet (Spotify, distributor and portal not measured, OMEGA AI analysis, midnight Dec. 8, 2026). The 15 YouTube views (Topic channel, 2 videos) are not plays. The monthly Spotify listener (1, Nov. 2026) is not a play. Distributor: Free Music Distribution, data current as of Dec. 1, 2026 — ~0 plays over 30 days, €0.15 revenue (King Cognac track). Portal plays: counted locally (1 play per MP3 play), updated at midnight sharp — this browser only, until the server total exists. MP3 player on this portal: both singles are playable on this page.">Méthode : aucune écoute mesurée pour l’instant (Spotify, distributeur et portail non mesurés, analyse OMEGA AI, minuit 8 déc. 2026). Les 15 vues YouTube (chaîne Topic, 2 vidéos) ne sont pas des écoutes. L’auditeur mensuel Spotify (1, nov. 2026) n’est pas une écoute. Distributeur : Free Music Distribution, données à jour au 1er déc. 2026 — ~0 écoute sur 30 jours, revenus 0,15 € (titre King Cognac). Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Lecteur MP3 sur ce portail : les 2 singles sont jouables sur place.</span></p>
   </section>
 
   <section id="videos" class="fond-blanc">
@@ -231,7 +502,13 @@ section.fond-blanc h2,section.fond-blanc h3{color:#a30000}
       <li data-fr="Forfait 5 chansons : 1,79 $" data-en="5-song bundle: CA$1.79">Forfait 5 chansons : 1,79 $</li>
       <li data-fr="Forfait 25 chansons : 7,90 $" data-en="25-song bundle: CA$7.90">Forfait 25 chansons : 7,90 $</li>
     </ul>
-    <p id="payment-msg" class="payment-note" data-fr="Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide." data-en="PayPal payment not connected yet — Payment coming soon. No file distributed for free except with a valid promo code.">Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide.</p>
+    <div class="promo-box" id="promo-box">
+<p><label for="promo-code"><span data-fr="Code promo" data-en="Promo code">Code promo</span></label>
+<input id="promo-code" type="text" autocomplete="off" placeholder="Code promo / Promo code" aria-label="Code promo / Promo code">
+<button type="button" id="promo-apply"><span data-fr="Appliquer" data-en="Apply">Appliquer</span></button></p>
+<p id="promo-msg" role="status" aria-live="polite"></p>
+</div>
+<p id="payment-msg" class="payment-note" data-fr="Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide." data-en="PayPal payment not connected yet — Payment coming soon. No file distributed for free except with a valid promo code.">Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide.</p>
   </section>
 
   <section id="liens" class="fond-blanc">
